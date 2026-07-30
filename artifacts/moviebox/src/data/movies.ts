@@ -20,8 +20,8 @@ export interface HeroSlide {
   title: string;
   tags: string[];
   cast: string;
-  backdropGradient: string;
-  glowColor?: string;
+  warmGradient: string;
+  blobColor: string;
   isNew?: boolean;
   newLabel?: string;
 }
@@ -32,8 +32,8 @@ export const heroSlides: HeroSlide[] = [
     title: '九门',
     tags: ['独播', '电视剧', '更新至4集'],
     cast: '陈伟霆 陈瑶瑾 | 张启山与吴老狗联手，携雷仙姑与九门诸人共赴追谜局，于重重危机中揭开封秘辛。',
-    backdropGradient: 'linear-gradient(145deg, #050d1a 0%, #0c1f3a 35%, #071528 60%, #030810 100%)',
-    glowColor: 'rgba(20,60,120,0.55)',
+    warmGradient: 'linear-gradient(140deg, #f0e6d4 0%, #e8d5b8 30%, #d4bfa0 60%, #c8b090 100%)',
+    blobColor: 'radial-gradient(circle, #d4956a 0%, #c07840 100%)',
     isNew: true,
     newLabel: '新上线',
   },
@@ -42,8 +42,8 @@ export const heroSlides: HeroSlide[] = [
     title: '长月烬明',
     tags: ['独播', '电视剧', '更新至24集'],
     cast: '罗云熙 白鹿 | 双生花间，命运交织，一段跨越生死的虐恋缓缓展开。',
-    backdropGradient: 'linear-gradient(145deg, #0e0518 0%, #200a38 35%, #160622 60%, #060010 100%)',
-    glowColor: 'rgba(80,20,140,0.5)',
+    warmGradient: 'linear-gradient(140deg, #ead6e8 0%, #dcc4d8 30%, #c8a8c4 60%, #b898b8 100%)',
+    blobColor: 'radial-gradient(circle, #c8a0c0 0%, #a87898 100%)',
     isNew: true,
     newLabel: '新上线',
   },
@@ -52,8 +52,8 @@ export const heroSlides: HeroSlide[] = [
     title: '神圣契约',
     tags: ['独播', '电视剧', '更新至16集'],
     cast: '肖战 王楚然 | 天命之人，守护苍生，在乱世中完成一段神与人的契约。',
-    backdropGradient: 'linear-gradient(145deg, #060e08 0%, #0f2014 35%, #081508 60%, #030a03 100%)',
-    glowColor: 'rgba(20,80,30,0.5)',
+    warmGradient: 'linear-gradient(140deg, #d8e8d4 0%, #c4d8bc 30%, #a8c8a0 60%, #90b888 100%)',
+    blobColor: 'radial-gradient(circle, #90c088 0%, #68a060 100%)',
     isNew: false,
   },
 ];
