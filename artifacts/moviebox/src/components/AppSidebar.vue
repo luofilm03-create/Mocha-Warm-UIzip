@@ -1,14 +1,13 @@
 <template>
+  <!-- No border — sidebar is 2% darker than main bg, shadow creates depth -->
   <aside
     class="fixed left-0 top-0 h-screen flex flex-col items-center pt-2 z-50"
-    style="width:62px; background:hsl(var(--sidebar)); border-right:1px solid hsl(var(--sidebar-border));"
+    style="width:62px; background:hsl(var(--sidebar)); box-shadow:4px 0 24px rgba(0,0,0,0.55);"
   >
-    <!-- Hamburger -->
-    <button class="w-full flex items-center justify-center py-2 mb-1 text-sidebar-foreground/40 hover:text-sidebar-foreground/80 transition-colors">
+    <button class="w-full flex items-center justify-center py-2 mb-1 text-sidebar-foreground/35 hover:text-sidebar-foreground/70 transition-colors">
       <Menu :size="15" />
     </button>
 
-    <!-- Logo -->
     <RouterLink to="/" class="flex items-center gap-0.5 mb-4">
       <div class="w-5 h-5 rounded-md flex items-center justify-center" style="background:hsl(var(--primary));">
         <Play :size="8" class="fill-current ml-[1px]" style="color:hsl(var(--primary-foreground));" />
@@ -16,7 +15,6 @@
       <span class="font-black text-[14px] tracking-tight" style="color:hsl(var(--primary));">优酷</span>
     </RouterLink>
 
-    <!-- Nav -->
     <nav class="flex-1 w-full flex flex-col overflow-y-auto scrollbar-hide gap-px px-1.5">
       <RouterLink
         v-for="item in navItems"
@@ -24,13 +22,12 @@
         :to="item.path"
         class="relative flex flex-col items-center gap-0.5 py-1.5 rounded-lg transition-all duration-200"
         :class="$route.path === item.path
-          ? 'text-primary'
-          : 'text-sidebar-foreground/50 hover:text-sidebar-foreground/90 hover:bg-white/5'"
+          ? 'text-sidebar-primary-foreground'
+          : 'text-sidebar-foreground/45 hover:text-sidebar-foreground/80 hover:bg-white/4'"
+        :style="$route.path === item.path
+          ? 'background:hsl(var(--sidebar-primary));'
+          : ''"
       >
-        <div v-if="$route.path === item.path"
-          class="absolute left-0 top-1/2 -translate-y-1/2 w-[2px] h-5 rounded-r"
-          style="background:hsl(var(--primary));"
-        />
         <component :is="item.icon" :size="13" />
         <span class="text-[9px] leading-tight text-center">{{ item.label }}</span>
       </RouterLink>
@@ -46,7 +43,6 @@ import {
 } from 'lucide-vue-next';
 
 const $route = useRoute();
-
 const navItems = [
   { path: '/',             label: '首页',   icon: Home },
   { path: '/featured',    label: '九门',   icon: Clapperboard },
