@@ -1,27 +1,16 @@
 <template>
   <AppLayout>
-    <!-- Hero Carousel -->
     <HeroCarousel :slides="heroSlides" />
-
-    <!-- Popular Movie Row -->
-    <MovieRow 
-      title="Popular Movie" 
-      :movies="popularMovies" 
-      more-link="#" 
+    <MovieRow
+      title="热播推荐"
+      :movies="featuredRow"
+      more-link="#"
     />
-
-    <!-- Popular Series Row -->
-    <MovieRow 
-      title="Popular Series" 
-      :movies="popularSeries" 
-      more-link="#" 
-    />
-
-    <!-- Sitcom Row -->
-    <MovieRow 
-      title="Sitcom" 
-      :movies="sitcoms" 
-      more-link="#" 
+    <MovieRow
+      title="猜你在追"
+      :movies="recommendedRow"
+      more-link="#"
+      more-text="去桃花盛开的地方2"
     />
   </AppLayout>
 </template>
@@ -30,5 +19,5 @@
 import AppLayout from '../components/AppLayout.vue';
 import HeroCarousel from '../components/HeroCarousel.vue';
 import MovieRow from '../components/MovieRow.vue';
-import { heroSlides, popularMovies, popularSeries, sitcoms } from '../data/movies';
+import { heroSlides, featuredRow, recommendedRow } from '../data/movies';
 </script>

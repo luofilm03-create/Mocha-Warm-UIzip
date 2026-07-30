@@ -1,418 +1,202 @@
+export type BadgeType = '新上线' | '独播' | '广告' | '豆瓣' | 'SVIP' | '热度榜' | '限免中' | '点播结合' | '学习时刻';
+
+export interface Badge {
+  type: BadgeType;
+  label: string;
+  score?: string;
+}
+
 export interface Movie {
   id: number;
   title: string;
-  year: number;
-  genre: string;
   posterUrl: string;
-  language: string;
-  isBookmarked: boolean;
+  topLeftBadge?: Badge;
+  topRightBadge?: Badge;
+  bottomText?: string;
 }
 
 export interface HeroSlide {
   id: number;
   title: string;
-  year: number;
-  genres: string[];
-  backdropUrl: string;
-  overview: string;
+  tags: string[];
+  cast: string;
+  backdropGradient: string;
+  glowColor?: string;
+  isNew?: boolean;
+  newLabel?: string;
 }
 
 export const heroSlides: HeroSlide[] = [
   {
     id: 1,
-    title: "The Last Horizon",
-    year: 2024,
-    genres: ["Action", "Sci-Fi", "Adventure"],
-    backdropUrl: "",
-    overview: "In a distant future, humanity's last hope rests on a daring mission beyond the edge of known space."
+    title: '九门',
+    tags: ['独播', '电视剧', '更新至4集'],
+    cast: '陈伟霆 陈瑶瑾 | 张启山与吴老狗联手，携雷仙姑与九门诸人共赴追谜局，于重重危机中揭开封秘辛。',
+    backdropGradient: 'linear-gradient(145deg, #050d1a 0%, #0c1f3a 35%, #071528 60%, #030810 100%)',
+    glowColor: 'rgba(20,60,120,0.55)',
+    isNew: true,
+    newLabel: '新上线',
   },
   {
     id: 2,
-    title: "Echoes of Tomorrow",
-    year: 2024,
-    genres: ["Drama", "Mystery", "Thriller"],
-    backdropUrl: "",
-    overview: "A detective uncovers a conspiracy that spans decades, threatening the fabric of reality itself."
+    title: '长月烬明',
+    tags: ['独播', '电视剧', '更新至24集'],
+    cast: '罗云熙 白鹿 | 双生花间，命运交织，一段跨越生死的虐恋缓缓展开。',
+    backdropGradient: 'linear-gradient(145deg, #0e0518 0%, #200a38 35%, #160622 60%, #060010 100%)',
+    glowColor: 'rgba(80,20,140,0.5)',
+    isNew: true,
+    newLabel: '新上线',
   },
   {
     id: 3,
-    title: "Midnight Chronicles",
-    year: 2023,
-    genres: ["Fantasy", "Adventure"],
-    backdropUrl: "",
-    overview: "An ancient prophecy awakens, and a young hero must master forgotten magic to save their realm."
+    title: '神圣契约',
+    tags: ['独播', '电视剧', '更新至16集'],
+    cast: '肖战 王楚然 | 天命之人，守护苍生，在乱世中完成一段神与人的契约。',
+    backdropGradient: 'linear-gradient(145deg, #060e08 0%, #0f2014 35%, #081508 60%, #030a03 100%)',
+    glowColor: 'rgba(20,80,30,0.5)',
+    isNew: false,
+  },
+];
+
+export const featuredRow: Movie[] = [
+  {
+    id: 1,
+    title: '九门',
+    posterUrl: 'https://picsum.photos/seed/jiumen2/200/300',
+    topLeftBadge: { type: '新上线', label: '新上线\nNEW' },
+    topRightBadge: { type: '独播', label: '独播' },
+    bottomText: '剧·更新至4集',
+  },
+  {
+    id: 2,
+    title: '三国传说',
+    posterUrl: 'https://picsum.photos/seed/sanguo2/200/300',
+    topLeftBadge: { type: '广告', label: '广告' },
+    bottomText: '剧·36集全',
+  },
+  {
+    id: 3,
+    title: '纪伯莱顿意而中哟',
+    posterUrl: 'https://picsum.photos/seed/jibole2/200/300',
+    topLeftBadge: { type: '豆瓣', label: '豆瓣 7.49' },
+    topRightBadge: { type: '独播', label: '独播' },
+    bottomText: '剧·36集全',
   },
   {
     id: 4,
-    title: "Beyond the Veil",
-    year: 2024,
-    genres: ["Horror", "Mystery"],
-    backdropUrl: "",
-    overview: "Strange occurrences in a small town lead to the discovery of a parallel dimension filled with dark secrets."
+    title: '神圣契约',
+    posterUrl: 'https://picsum.photos/seed/shensheng2/200/300',
+    topLeftBadge: { type: '独播', label: '独播' },
+    bottomText: '剧·更新至18集',
   },
   {
     id: 5,
-    title: "Stellar Odyssey",
-    year: 2023,
-    genres: ["Sci-Fi", "Adventure"],
-    backdropUrl: "",
-    overview: "A crew of explorers ventures into uncharted space, discovering wonders and dangers beyond imagination."
+    title: '李约视战高潮度',
+    posterUrl: 'https://picsum.photos/seed/liyue2/200/300',
+    topLeftBadge: { type: 'SVIP', label: 'SVIP' },
+    topRightBadge: { type: '热度榜', label: '热度榜\nTOP' },
+    bottomText: '综·更新至07-24期',
   },
   {
     id: 6,
-    title: "The Crimson Throne",
-    year: 2024,
-    genres: ["Fantasy", "Drama", "War"],
-    backdropUrl: "",
-    overview: "Rival kingdoms clash in an epic struggle for power, where loyalty is tested and heroes are forged."
+    title: '恢复记忆漫漫幻号',
+    posterUrl: 'https://picsum.photos/seed/huifu2/200/300',
+    topLeftBadge: { type: '豆瓣', label: '豆瓣' },
+    topRightBadge: { type: '限免中', label: '限免中' },
+    bottomText: '剧·更新至07-26期',
   },
   {
     id: 7,
-    title: "Silent Waters",
-    year: 2023,
-    genres: ["Thriller", "Drama"],
-    backdropUrl: "",
-    overview: "A coastal town harbors dark secrets beneath its tranquil surface, waiting to be unveiled."
+    title: '蜀拼鱼战奋斗强军',
+    posterUrl: 'https://picsum.photos/seed/shuping2/200/300',
+    topLeftBadge: { type: '豆瓣', label: '豆瓣' },
+    bottomText: '纪·更新至07-30期',
   },
   {
     id: 8,
-    title: "Rise of the Phoenix",
-    year: 2024,
-    genres: ["Action", "Fantasy"],
-    backdropUrl: "",
-    overview: "From the ashes of defeat, a legendary warrior returns to reclaim their destiny and unite a fractured world."
-  }
+    title: '刘胜',
+    posterUrl: 'https://picsum.photos/seed/liusheng2/200/300',
+    topLeftBadge: { type: '新上线', label: '新上线\nNEW' },
+    bottomText: '剧·更新至07-30期',
+  },
+  {
+    id: 9,
+    title: '学习时刻',
+    posterUrl: 'https://picsum.photos/seed/xuexi2/200/300',
+    topLeftBadge: { type: '学习时刻', label: '学习时刻' },
+    bottomText: '综·每周更新',
+  },
 ];
 
-export const popularMovies: Movie[] = [
+export const recommendedRow: Movie[] = [
   {
     id: 101,
-    title: "Quantum Break",
-    year: 2024,
-    genre: "Sci-Fi",
-    posterUrl: "https://picsum.photos/seed/quantum-break/200/300",
-    language: "English",
-    isBookmarked: false
+    title: '桃花盛开的地方',
+    posterUrl: 'https://picsum.photos/seed/taohua2/200/300',
+    topLeftBadge: { type: '限免中', label: '限免中' },
+    bottomText: '剧·40集全',
   },
   {
     id: 102,
-    title: "The Northern Light",
-    year: 2023,
-    genre: "Drama",
-    posterUrl: "https://picsum.photos/seed/northern-light/200/300",
-    language: "English",
-    isBookmarked: true
+    title: '花间令',
+    posterUrl: 'https://picsum.photos/seed/huajian2/200/300',
+    topLeftBadge: { type: '热度榜', label: '热度榜\nTOP' },
+    bottomText: '剧·36集全',
   },
   {
     id: 103,
-    title: "Shadow Protocol",
-    year: 2024,
-    genre: "Action",
-    posterUrl: "https://picsum.photos/seed/shadow-protocol/200/300",
-    language: "English",
-    isBookmarked: false
+    title: '点播合集',
+    posterUrl: 'https://picsum.photos/seed/dianbohj2/200/300',
+    topLeftBadge: { type: '点播结合', label: '点播结合' },
+    bottomText: '综·更新至32期',
   },
   {
     id: 104,
-    title: "Eternal Summer",
-    year: 2023,
-    genre: "Romance",
-    posterUrl: "https://picsum.photos/seed/eternal-summer/200/300",
-    language: "English",
-    isBookmarked: false
+    title: '云之羽',
+    posterUrl: 'https://picsum.photos/seed/yunzhi2/200/300',
+    topLeftBadge: { type: '新上线', label: '新上线\nNEW' },
+    bottomText: '剧·更新至8集',
   },
   {
     id: 105,
-    title: "The Architect",
-    year: 2024,
-    genre: "Thriller",
-    posterUrl: "https://picsum.photos/seed/the-architect/200/300",
-    language: "English",
-    isBookmarked: true
+    title: '独家记忆',
+    posterUrl: 'https://picsum.photos/seed/dujia2/200/300',
+    topLeftBadge: { type: '独播', label: '独播' },
+    bottomText: '剧·更新至20集',
   },
   {
     id: 106,
-    title: "Neon Nights",
-    year: 2023,
-    genre: "Crime",
-    posterUrl: "https://picsum.photos/seed/neon-nights/200/300",
-    language: "English",
-    isBookmarked: false
+    title: '星落凝成糖',
+    posterUrl: 'https://picsum.photos/seed/xingluo2/200/300',
+    topLeftBadge: { type: '新上线', label: '新上线\nNEW' },
+    bottomText: '剧·更新至12集',
   },
   {
     id: 107,
-    title: "Wilderness",
-    year: 2024,
-    genre: "Adventure",
-    posterUrl: "https://picsum.photos/seed/wilderness/200/300",
-    language: "English",
-    isBookmarked: false
+    title: '东八区的先生们',
+    posterUrl: 'https://picsum.photos/seed/dongba2/200/300',
+    topLeftBadge: { type: '热度榜', label: '热度榜\nTOP' },
+    bottomText: '剧·30集全',
   },
   {
     id: 108,
-    title: "The Glass House",
-    year: 2023,
-    genre: "Mystery",
-    posterUrl: "https://picsum.photos/seed/glass-house/200/300",
-    language: "English",
-    isBookmarked: false
+    title: '我的人间烟火',
+    posterUrl: 'https://picsum.photos/seed/wode2/200/300',
+    topLeftBadge: { type: '限免中', label: '限免中' },
+    bottomText: '剧·更新至16集',
   },
   {
     id: 109,
-    title: "Velocity",
-    year: 2024,
-    genre: "Action",
-    posterUrl: "https://picsum.photos/seed/velocity/200/300",
-    language: "English",
-    isBookmarked: true
+    title: '玉骨遥',
+    posterUrl: 'https://picsum.photos/seed/yuguyao2/200/300',
+    topLeftBadge: { type: '热度榜', label: '热度榜\nTOP' },
+    bottomText: '剧·36集全',
   },
   {
     id: 110,
-    title: "Lost Frequencies",
-    year: 2023,
-    genre: "Sci-Fi",
-    posterUrl: "https://picsum.photos/seed/lost-frequencies/200/300",
-    language: "English",
-    isBookmarked: false
+    title: '长相思',
+    posterUrl: 'https://picsum.photos/seed/changxiang2/200/300',
+    topLeftBadge: { type: '限免中', label: '限免中' },
+    bottomText: '剧·更新至24集',
   },
-  {
-    id: 111,
-    title: "The Wanderer",
-    year: 2024,
-    genre: "Western",
-    posterUrl: "https://picsum.photos/seed/wanderer/200/300",
-    language: "English",
-    isBookmarked: false
-  },
-  {
-    id: 112,
-    title: "Deep Blue",
-    year: 2023,
-    genre: "Adventure",
-    posterUrl: "https://picsum.photos/seed/deep-blue/200/300",
-    language: "English",
-    isBookmarked: false
-  }
-];
-
-export const popularSeries: Movie[] = [
-  {
-    id: 201,
-    title: "Crown of Thorns",
-    year: 2024,
-    genre: "Drama",
-    posterUrl: "https://picsum.photos/seed/crown-thorns/200/300",
-    language: "English",
-    isBookmarked: true
-  },
-  {
-    id: 202,
-    title: "Night Shift",
-    year: 2023,
-    genre: "Crime",
-    posterUrl: "https://picsum.photos/seed/night-shift/200/300",
-    language: "English",
-    isBookmarked: false
-  },
-  {
-    id: 203,
-    title: "The Institute",
-    year: 2024,
-    genre: "Sci-Fi",
-    posterUrl: "https://picsum.photos/seed/institute/200/300",
-    language: "English",
-    isBookmarked: false
-  },
-  {
-    id: 204,
-    title: "Heartland",
-    year: 2023,
-    genre: "Family",
-    posterUrl: "https://picsum.photos/seed/heartland/200/300",
-    language: "English",
-    isBookmarked: false
-  },
-  {
-    id: 205,
-    title: "Dark Matter",
-    year: 2024,
-    genre: "Sci-Fi",
-    posterUrl: "https://picsum.photos/seed/dark-matter/200/300",
-    language: "English",
-    isBookmarked: true
-  },
-  {
-    id: 206,
-    title: "The Survivors",
-    year: 2023,
-    genre: "Drama",
-    posterUrl: "https://picsum.photos/seed/survivors/200/300",
-    language: "English",
-    isBookmarked: false
-  },
-  {
-    id: 207,
-    title: "Code Red",
-    year: 2024,
-    genre: "Action",
-    posterUrl: "https://picsum.photos/seed/code-red/200/300",
-    language: "English",
-    isBookmarked: false
-  },
-  {
-    id: 208,
-    title: "Whispers",
-    year: 2023,
-    genre: "Horror",
-    posterUrl: "https://picsum.photos/seed/whispers/200/300",
-    language: "English",
-    isBookmarked: false
-  },
-  {
-    id: 209,
-    title: "The Detectives",
-    year: 2024,
-    genre: "Crime",
-    posterUrl: "https://picsum.photos/seed/detectives/200/300",
-    language: "English",
-    isBookmarked: true
-  },
-  {
-    id: 210,
-    title: "Broken Compass",
-    year: 2023,
-    genre: "Adventure",
-    posterUrl: "https://picsum.photos/seed/broken-compass/200/300",
-    language: "English",
-    isBookmarked: false
-  },
-  {
-    id: 211,
-    title: "Empire",
-    year: 2024,
-    genre: "Drama",
-    posterUrl: "https://picsum.photos/seed/empire/200/300",
-    language: "English",
-    isBookmarked: false
-  },
-  {
-    id: 212,
-    title: "The Void",
-    year: 2023,
-    genre: "Sci-Fi",
-    posterUrl: "https://picsum.photos/seed/void/200/300",
-    language: "English",
-    isBookmarked: false
-  }
-];
-
-export const sitcoms: Movie[] = [
-  {
-    id: 301,
-    title: "Coffee Break",
-    year: 2024,
-    genre: "Comedy",
-    posterUrl: "https://picsum.photos/seed/coffee-break/200/300",
-    language: "English",
-    isBookmarked: false
-  },
-  {
-    id: 302,
-    title: "The Neighbors",
-    year: 2023,
-    genre: "Comedy",
-    posterUrl: "https://picsum.photos/seed/neighbors/200/300",
-    language: "English",
-    isBookmarked: true
-  },
-  {
-    id: 303,
-    title: "Downtown",
-    year: 2024,
-    genre: "Comedy",
-    posterUrl: "https://picsum.photos/seed/downtown/200/300",
-    language: "English",
-    isBookmarked: false
-  },
-  {
-    id: 304,
-    title: "Family Matters",
-    year: 2023,
-    genre: "Comedy",
-    posterUrl: "https://picsum.photos/seed/family-matters/200/300",
-    language: "English",
-    isBookmarked: false
-  },
-  {
-    id: 305,
-    title: "The Office Life",
-    year: 2024,
-    genre: "Comedy",
-    posterUrl: "https://picsum.photos/seed/office-life/200/300",
-    language: "English",
-    isBookmarked: false
-  },
-  {
-    id: 306,
-    title: "Brooklyn Heights",
-    year: 2023,
-    genre: "Comedy",
-    posterUrl: "https://picsum.photos/seed/brooklyn-heights/200/300",
-    language: "English",
-    isBookmarked: true
-  },
-  {
-    id: 307,
-    title: "The Roommates",
-    year: 2024,
-    genre: "Comedy",
-    posterUrl: "https://picsum.photos/seed/roommates/200/300",
-    language: "English",
-    isBookmarked: false
-  },
-  {
-    id: 308,
-    title: "Park Avenue",
-    year: 2023,
-    genre: "Comedy",
-    posterUrl: "https://picsum.photos/seed/park-avenue/200/300",
-    language: "English",
-    isBookmarked: false
-  },
-  {
-    id: 309,
-    title: "The Breakfast Club",
-    year: 2024,
-    genre: "Comedy",
-    posterUrl: "https://picsum.photos/seed/breakfast-club/200/300",
-    language: "English",
-    isBookmarked: false
-  },
-  {
-    id: 310,
-    title: "Late Night Laughs",
-    year: 2023,
-    genre: "Comedy",
-    posterUrl: "https://picsum.photos/seed/late-night/200/300",
-    language: "English",
-    isBookmarked: false
-  },
-  {
-    id: 311,
-    title: "The Apartment",
-    year: 2024,
-    genre: "Comedy",
-    posterUrl: "https://picsum.photos/seed/apartment/200/300",
-    language: "English",
-    isBookmarked: true
-  },
-  {
-    id: 312,
-    title: "Happy Hour",
-    year: 2023,
-    genre: "Comedy",
-    posterUrl: "https://picsum.photos/seed/happy-hour/200/300",
-    language: "English",
-    isBookmarked: false
-  }
 ];

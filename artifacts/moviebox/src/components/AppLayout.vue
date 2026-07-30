@@ -1,10 +1,8 @@
 <template>
   <div class="min-h-screen bg-background">
     <AppSidebar />
-    
-    <div class="ml-[100px] flex flex-col min-h-screen">
+    <div class="ml-[78px] flex flex-col min-h-screen">
       <AppHeader />
-      
       <main class="flex-1">
         <slot />
       </main>

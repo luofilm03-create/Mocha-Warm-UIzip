@@ -1,70 +1,66 @@
 <template>
-  <aside class="fixed left-0 top-0 h-screen w-[100px] bg-sidebar border-r border-sidebar-border flex flex-col items-center py-4 z-50">
-    <!-- Hamburger Menu -->
-    <button class="w-8 h-8 flex items-center justify-center mb-4 text-sidebar-foreground">
-      <Menu :size="20" />
+  <aside class="fixed left-0 top-0 h-screen w-[78px] bg-sidebar flex flex-col items-center pt-3 z-50">
+    <!-- Hamburger -->
+    <button class="w-full flex items-center justify-center py-2 mb-2 text-sidebar-foreground/50 hover:text-sidebar-foreground/80 transition-colors">
+      <Menu :size="17" />
     </button>
 
     <!-- Logo -->
-    <RouterLink to="/" class="flex items-center gap-2 mb-6 px-2 group">
-      <div class="w-8 h-8 rounded bg-sidebar-primary flex items-center justify-center transition-transform group-hover:scale-105 flex-shrink-0">
-        <Play :size="16" class="text-sidebar-primary-foreground fill-current" />
+    <RouterLink to="/" class="flex items-center gap-1 mb-5">
+      <div class="w-5 h-5 rounded-sm bg-primary flex items-center justify-center flex-shrink-0">
+        <Play :size="9" class="text-primary-foreground fill-current ml-0.5" />
       </div>
-      <span class="text-sidebar-foreground text-sm font-semibold whitespace-nowrap">MovieBox</span>
+      <span class="text-primary font-black text-[17px] tracking-tight leading-none">优酷</span>
     </RouterLink>
 
-    <!-- Language Selector -->
-    <div class="mb-4 px-3 w-full">
-      <button class="w-full text-[9px] text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors flex items-center justify-between px-2 py-1">
-        <span>ENGLISH</span>
-        <ChevronDown :size="10" />
-      </button>
-    </div>
-
     <!-- Navigation -->
-    <nav class="flex-1 w-full px-2 space-y-0.5 overflow-y-auto">
-      <RouterLink 
-        v-for="item in navItems" 
+    <nav class="flex-1 w-full flex flex-col overflow-y-auto scrollbar-hide">
+      <RouterLink
+        v-for="item in navItems"
         :key="item.path"
         :to="item.path"
-        class="flex items-center gap-2 px-2 py-2.5 rounded-md transition-all hover:bg-sidebar-accent group relative text-sidebar-foreground"
-        :class="{ 'bg-sidebar-primary text-sidebar-primary-foreground': $route.path === item.path }"
+        class="relative flex flex-col items-center gap-0.5 py-[7px] px-1 transition-colors"
+        :class="$route.path === item.path
+          ? 'text-primary'
+          : 'text-sidebar-foreground/60 hover:text-sidebar-foreground/90'"
       >
-        <component :is="item.icon" :size="16" class="flex-shrink-0" />
-        <span class="text-[11px] leading-tight">{{ item.label }}</span>
+        <!-- Active left bar -->
+        <div
+          v-if="$route.path === item.path"
+          class="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-6 bg-primary rounded-r"
+        />
+        <component :is="item.icon" :size="14" />
+        <span class="text-[10px] leading-tight text-center">{{ item.label }}</span>
       </RouterLink>
     </nav>
-
-    <!-- Get MovieBox Banner -->
-    <div class="w-full px-2 mt-3">
-      <div class="bg-gradient-to-br from-accent/30 to-accent/10 rounded-lg p-2.5 border border-accent/40">
-        <div class="text-[9px] text-sidebar-foreground/90 text-center leading-tight mb-1.5">
-          Get MovieBox
-        </div>
-        <button class="w-full bg-accent hover:bg-accent/90 text-accent-foreground text-[9px] font-medium py-1 rounded transition-colors">
-          Download
-        </button>
-      </div>
-    </div>
   </aside>
 </template>
 
 <script setup lang="ts">
 import { RouterLink, useRoute } from 'vue-router';
-import { Play, ChevronDown, Home, Tv, Film, Sparkles, TrendingUp, Smartphone, Monitor, Download, Gamepad2, Crown, Menu } from 'lucide-vue-next';
+import {
+  Play, Menu, Home, Tv, Film, Sparkles, Clapperboard, Crown,
+  Baby, BookOpen, Dumbbell, BookMarked, Cast, Gamepad2, GraduationCap,
+  Mic2
+} from 'lucide-vue-next';
 
 const $route = useRoute();
 
 const navItems = [
-  { path: '/', label: 'Home', icon: Home },
-  { path: '/tv-show', label: 'TV Show', icon: Tv },
-  { path: '/movie', label: 'Movie', icon: Film },
-  { path: '/animation', label: 'Animation', icon: Sparkles },
-  { path: '/most-watched', label: 'Most Watched', icon: TrendingUp },
-  { path: '/app', label: 'MovieBox App', icon: Smartphone },
-  { path: '/tv-apk', label: 'Moviebox TV APK', icon: Monitor },
-  { path: '/download', label: 'FM Download', icon: Download },
-  { path: '/games', label: 'Games', icon: Gamepad2 },
-  { path: '/premium', label: 'Premium Center', icon: Crown }
+  { path: '/',             label: '首页',   icon: Home },
+  { path: '/featured',    label: '九门',   icon: Clapperboard },
+  { path: '/tv-show',     label: '电视剧', icon: Tv },
+  { path: '/animation',   label: '动漫',   icon: Sparkles },
+  { path: '/movie',       label: '电影',   icon: Film },
+  { path: '/variety',     label: '综艺',   icon: Mic2 },
+  { path: '/short',       label: '短剧',   icon: Clapperboard },
+  { path: '/vip',         label: '会员中心', icon: Crown },
+  { path: '/kids',        label: '少儿',   icon: Baby },
+  { path: '/documentary', label: '纪录片', icon: BookOpen },
+  { path: '/sports',      label: '体育',   icon: Dumbbell },
+  { path: '/culture',     label: '人文',   icon: BookMarked },
+  { path: '/live',        label: '直播',   icon: Cast },
+  { path: '/games',       label: '游戏',   icon: Gamepad2 },
+  { path: '/learn',       label: '乐学',   icon: GraduationCap },
 ];
 </script>

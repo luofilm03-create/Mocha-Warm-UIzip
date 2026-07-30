@@ -1,81 +1,92 @@
 <template>
-  <div class="relative w-full h-[500px] overflow-hidden">
+  <div class="relative w-full overflow-hidden" style="height: 62vh; min-height: 400px; max-height: 540px;">
     <!-- Slides -->
-    <div 
-      class="relative w-full h-full transition-transform duration-500 ease-out"
-      :style="{ transform: `translateX(-${currentSlide * 100}%)` }"
+    <div
+      v-for="(slide, index) in slides"
+      :key="slide.id"
+      class="absolute inset-0 transition-opacity duration-700 ease-out"
+      :style="{ opacity: currentSlide === index ? 1 : 0, zIndex: currentSlide === index ? 1 : 0 }"
     >
-      <div 
-        v-for="(slide, index) in slides" 
-        :key="slide.id"
-        class="absolute top-0 left-0 w-full h-full"
-        :style="{ left: `${index * 100}%` }"
-      >
-        <!-- Background Gradient -->
-        <div 
-          class="absolute inset-0 bg-gradient-to-br"
-          :style="{ backgroundImage: gradients[index % gradients.length] }"
-        />
-        
-        <!-- Overlay Gradient -->
-        <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+      <!-- Multi-layer cinematic background -->
+      <div class="absolute inset-0" :style="{ background: slide.backdropGradient }" />
 
-        <!-- Content -->
-        <div class="relative h-full flex items-end pb-16 px-12">
-          <div class="max-w-2xl">
-            <h1 class="text-5xl font-bold text-white mb-4 drop-shadow-lg">
-              {{ slide.title }}
-            </h1>
-            <div class="flex items-center gap-3 mb-4">
-              <span class="text-white/90 text-lg font-medium">{{ slide.year }}</span>
-              <span class="text-white/50">•</span>
-              <div class="flex gap-2">
-                <span 
-                  v-for="genre in slide.genres" 
-                  :key="genre"
-                  class="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm text-white font-medium"
-                >
-                  {{ genre }}
-                </span>
-              </div>
-            </div>
-            <p class="text-white/80 text-base leading-relaxed max-w-xl">
-              {{ slide.overview }}
-            </p>
-            
-            <!-- Play Button -->
-            <button class="mt-6 flex items-center gap-2 px-6 py-3 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg font-semibold transition-all hover:shadow-lg hover:shadow-primary/30 hover:scale-105">
-              <Play :size="20" class="fill-current" />
-              Watch Now
-            </button>
+      <!-- Radial glow — bottom center, like lighting from below a character -->
+      <div
+        class="absolute inset-0"
+        :style="{
+          background: `radial-gradient(ellipse 80% 60% at 60% 85%, ${slide.glowColor || 'rgba(40,60,120,0.5)'} 0%, transparent 70%)`
+        }"
+      />
+
+      <!-- Directional atmospheric haze (left-to-right fade) -->
+      <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/30 to-black/10" />
+      <!-- Bottom vignette into page bg -->
+      <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+      <!-- Top subtle darken -->
+      <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-transparent" />
+
+      <!-- Subtle misty horizontal streaks for atmosphere -->
+      <div class="absolute inset-0 opacity-10"
+        style="background: repeating-linear-gradient(180deg, rgba(255,255,255,0.03) 0px, transparent 2px, transparent 40px);" />
+
+      <!-- Content -->
+      <div class="relative h-full flex flex-col justify-end pb-10 px-8 z-10">
+        <!-- Large title -->
+        <h1
+          class="text-white font-black leading-none mb-4"
+          style="font-size: clamp(3.5rem, 9vw, 6rem); letter-spacing: 0.08em; text-shadow: 0 4px 24px rgba(0,0,0,0.9), 0 0 60px rgba(0,0,0,0.6), 2px 2px 0 rgba(0,0,0,0.4);"
+        >
+          {{ slide.title }}
+        </h1>
+
+        <!-- Tags row -->
+        <div class="flex items-center gap-2 mb-3 flex-wrap">
+          <span class="px-2 py-0.5 bg-primary text-primary-foreground text-[11px] font-bold rounded-sm leading-snug">独播</span>
+          <span
+            v-for="tag in slide.tags.filter((t: string) => t !== '独播')"
+            :key="tag"
+            class="text-white/65 text-xs"
+          >{{ tag }}</span>
+        </div>
+
+        <!-- Cast & description -->
+        <p class="text-white/70 text-[13px] leading-relaxed max-w-lg mb-1 line-clamp-2">
+          {{ slide.cast }}
+        </p>
+
+        <!-- NEW label + play button -->
+        <div class="flex items-center gap-4 mt-4">
+          <div v-if="slide.isNew" class="flex items-center gap-1.5">
+            <span class="px-1.5 py-0.5 bg-accent text-accent-foreground text-[9px] font-black rounded-sm leading-none tracking-wide">NEW</span>
+            <span class="text-accent text-[12px] font-semibold">{{ slide.newLabel }}</span>
           </div>
+
+          <button
+            class="flex items-center gap-2 px-6 py-2 rounded text-sm font-medium text-white transition-all"
+            style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);"
+            onmouseover="this.style.background='rgba(255,255,255,0.22)'"
+            onmouseout="this.style.background='rgba(255,255,255,0.12)'"
+          >
+            <Play :size="14" class="fill-white" />
+            播放
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- Navigation Arrows -->
-    <button 
-      @click="prevSlide"
-      class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-black/50 hover:bg-black/70 backdrop-blur-sm text-white rounded-full flex items-center justify-center transition-all hover:scale-110 z-10"
-    >
-      <ChevronLeft :size="24" />
-    </button>
-    <button 
-      @click="nextSlide"
-      class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-black/50 hover:bg-black/70 backdrop-blur-sm text-white rounded-full flex items-center justify-center transition-all hover:scale-110 z-10"
-    >
-      <ChevronRight :size="24" />
+    <!-- Volume icon -->
+    <button class="absolute bottom-8 right-6 z-20 w-8 h-8 flex items-center justify-center text-white/40 hover:text-white/70 transition-colors">
+      <Volume2 :size="18" />
     </button>
 
-    <!-- Pagination Dots -->
-    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-      <button 
-        v-for="(slide, index) in slides" 
-        :key="slide.id"
+    <!-- Slide dot indicators -->
+    <div class="absolute bottom-4 left-8 flex items-center gap-1.5 z-20">
+      <button
+        v-for="(_, index) in slides"
+        :key="index"
         @click="goToSlide(index)"
-        class="w-2 h-2 rounded-full transition-all"
-        :class="currentSlide === index ? 'bg-primary w-8' : 'bg-white/50 hover:bg-white/70'"
+        class="rounded-full transition-all duration-300"
+        :class="currentSlide === index ? 'w-5 h-1.5 bg-primary' : 'w-1.5 h-1.5 bg-white/25 hover:bg-white/50'"
       />
     </div>
   </div>
@@ -83,58 +94,19 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue';
-import { ChevronLeft, ChevronRight, Play } from 'lucide-vue-next';
+import { Play, Volume2 } from 'lucide-vue-next';
 import type { HeroSlide } from '../data/movies';
 
-const props = defineProps<{
-  slides: HeroSlide[];
-}>();
-
+const props = defineProps<{ slides: HeroSlide[] }>();
 const currentSlide = ref(0);
-const slides = props.slides;
-let autoplayInterval: number | null = null;
+let timer: ReturnType<typeof setInterval> | null = null;
 
-const gradients = [
-  'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-  'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-  'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-  'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
-  'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
-  'linear-gradient(135deg, #30cfd0 0%, #330867 100%)',
-  'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
-  'linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%)'
-];
-
-const nextSlide = () => {
-  currentSlide.value = (currentSlide.value + 1) % slides.length;
-};
-
-const prevSlide = () => {
-  currentSlide.value = (currentSlide.value - 1 + slides.length) % slides.length;
-};
-
-const goToSlide = (index: number) => {
-  currentSlide.value = index;
-};
-
-const startAutoplay = () => {
-  autoplayInterval = window.setInterval(() => {
-    nextSlide();
-  }, 5000);
-};
-
-const stopAutoplay = () => {
-  if (autoplayInterval !== null) {
-    clearInterval(autoplayInterval);
-    autoplayInterval = null;
-  }
-};
+const goToSlide = (i: number) => { currentSlide.value = i; };
 
 onMounted(() => {
-  startAutoplay();
+  timer = setInterval(() => {
+    currentSlide.value = (currentSlide.value + 1) % props.slides.length;
+  }, 5000);
 });
-
-onUnmounted(() => {
-  stopAutoplay();
-});
+onUnmounted(() => { if (timer) clearInterval(timer); });
 </script>
