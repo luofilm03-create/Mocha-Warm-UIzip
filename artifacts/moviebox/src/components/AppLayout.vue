@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen bg-background">
     <AppSidebar />
-    <div class="ml-[78px] flex flex-col min-h-screen">
+    <div class="flex flex-col min-h-screen" style="margin-left:62px;">
       <AppHeader />
       <main class="flex-1">
         <slot />

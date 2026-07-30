@@ -1,116 +1,65 @@
 <template>
-  <div
-    class="relative w-full overflow-hidden"
-    style="height: 58vh; min-height: 380px; max-height: 520px;"
-  >
-    <!-- Slides -->
+  <div class="relative w-full overflow-hidden" style="height:58vh; min-height:380px; max-height:500px;">
     <div
       v-for="(slide, index) in slides"
       :key="slide.id"
-      class="absolute inset-0 transition-opacity duration-700 ease-out"
+      class="absolute inset-0 transition-opacity duration-700"
       :style="{ opacity: currentSlide === index ? 1 : 0, zIndex: currentSlide === index ? 1 : 0 }"
     >
-      <!-- Warm soft gradient backdrop -->
-      <div class="absolute inset-0" :style="{ background: slide.warmGradient }" />
-
-      <!-- Soft noise texture for depth -->
-      <div
-        class="absolute inset-0 opacity-[0.04]"
-        style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/></filter><rect width=%22200%22 height=%22200%22 filter=%22url(%23n)%22 opacity=%221%22/></svg>');
-                background-repeat: repeat;"
-      />
-
-      <!-- Left-fade vignette (content legibility) -->
-      <div
-        class="absolute inset-0"
-        style="background: linear-gradient(100deg, rgba(247,243,236,0.55) 0%, rgba(247,243,236,0.15) 55%, transparent 100%);"
-      />
-      <!-- Bottom fade into page background -->
-      <div
-        class="absolute inset-0"
-        style="background: linear-gradient(to top, hsl(38,40%,96%) 0%, transparent 40%);"
-      />
-
-      <!-- Decorative blurred blob (soft glow) -->
-      <div
-        class="absolute rounded-full pointer-events-none"
-        :style="{
-          width: '520px', height: '420px',
-          top: '-80px', left: '-60px',
-          background: slide.blobColor,
-          filter: 'blur(100px)',
-          opacity: 0.38,
-        }"
-      />
+      <!-- Cinematic dark gradient backdrop -->
+      <div class="absolute inset-0" :style="{ background: slide.backdropGradient }" />
+      <!-- Radial colour glow -->
+      <div class="absolute inset-0" :style="{ background: `radial-gradient(ellipse 70% 55% at 65% 90%, ${slide.glowColor} 0%, transparent 70%)` }" />
+      <!-- Left-to-right content fade -->
+      <div class="absolute inset-0" style="background:linear-gradient(95deg,rgba(7,12,23,0.78) 0%,rgba(7,12,23,0.28) 55%,transparent 100%);" />
+      <!-- Bottom page fade -->
+      <div class="absolute inset-0" style="background:linear-gradient(to top,hsl(224,52%,6%) 0%,transparent 38%);" />
 
       <!-- Content -->
-      <div class="relative h-full flex flex-col justify-end pb-10 px-8 z-10">
-        <!-- Large warm title -->
+      <div class="relative h-full flex flex-col justify-end pb-9 px-7 z-10">
         <h1
-          class="font-black leading-none mb-3"
-          style="font-size: clamp(3.2rem, 8vw, 5.5rem); letter-spacing: 0.04em; color: hsl(25,35%,16%); text-shadow: 0 2px 16px rgba(200,140,80,0.18);"
-        >
-          {{ slide.title }}
-        </h1>
+          class="text-white font-black leading-none mb-3"
+          style="font-size:clamp(3rem,8vw,5.5rem); letter-spacing:0.06em; text-shadow:0 3px 20px rgba(0,0,0,0.85);"
+        >{{ slide.title }}</h1>
 
-        <!-- Tag pills -->
         <div class="flex items-center gap-2 mb-3 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-sm text-[11px] font-bold" style="background:hsl(var(--primary)); color:hsl(var(--primary-foreground));">独播</span>
           <span
-            class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
-            style="background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); box-shadow: 0 2px 8px rgba(217,118,64,0.28);"
-          >独播</span>
-          <span
-            v-for="tag in slide.tags.filter((t: string) => t !== '独播')"
+            v-for="tag in slide.tags.filter((t:string) => t !== '独播')"
             :key="tag"
-            class="px-2.5 py-0.5 rounded-full text-[11px] font-medium"
-            style="background: rgba(247,243,236,0.6); color: hsl(25,30%,35%); border: 1px solid hsl(34,28%,84%);"
+            class="text-white/60 text-xs"
           >{{ tag }}</span>
         </div>
 
-        <!-- Cast -->
-        <p class="text-sm leading-relaxed max-w-lg mb-1 line-clamp-2" style="color: hsl(25,25%,42%);">
-          {{ slide.cast }}
-        </p>
+        <p class="text-white/65 text-[13px] leading-relaxed max-w-lg line-clamp-2 mb-1">{{ slide.cast }}</p>
 
-        <!-- NEW + Play -->
         <div class="flex items-center gap-3 mt-4">
           <div v-if="slide.isNew" class="flex items-center gap-1.5">
-            <span
-              class="px-1.5 py-0.5 text-[9px] font-black rounded-md leading-none tracking-widest"
-              style="background: hsl(var(--accent)); color: hsl(25,35%,12%);"
-            >NEW</span>
-            <span class="text-[12px] font-semibold" style="color: hsl(var(--accent));">{{ slide.newLabel }}</span>
+            <span class="px-1.5 py-0.5 text-[9px] font-black rounded-sm tracking-widest" style="background:hsl(var(--accent)); color:hsl(var(--accent-foreground));">NEW</span>
+            <span class="text-[12px] font-semibold" style="color:hsl(var(--accent));">{{ slide.newLabel }}</span>
           </div>
-
           <button
-            class="flex items-center gap-2 px-6 py-2 rounded-full text-sm font-semibold transition-all hover:scale-[1.03]"
-            style="background: hsl(var(--primary)); color: #fff; box-shadow: 0 4px 16px rgba(217,118,64,0.32);"
+            class="flex items-center gap-2 px-6 py-2 rounded text-sm font-medium text-white/90 transition-all hover:bg-white/20"
+            style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.18);"
           >
-            <Play :size="13" class="fill-white" />
-            播放
+            <Play :size="13" class="fill-white" />播放
           </button>
         </div>
       </div>
     </div>
 
     <!-- Volume -->
-    <button
-      class="absolute bottom-8 right-6 z-20 w-8 h-8 flex items-center justify-center rounded-full transition-all hover:scale-110"
-      style="background: rgba(247,243,236,0.55); border: 1px solid hsl(34,28%,85%); color: hsl(25,25%,50%);"
-    >
-      <Volume2 :size="15" />
+    <button class="absolute bottom-7 right-5 z-20 w-8 h-8 flex items-center justify-center text-white/35 hover:text-white/65 transition-colors">
+      <Volume2 :size="17" />
     </button>
 
     <!-- Dots -->
-    <div class="absolute bottom-4 left-8 flex items-center gap-1.5 z-20">
+    <div class="absolute bottom-3.5 left-7 flex items-center gap-1.5 z-20">
       <button
-        v-for="(_, index) in slides"
-        :key="index"
-        @click="goToSlide(index)"
+        v-for="(_, i) in slides" :key="i"
+        @click="goToSlide(i)"
         class="rounded-full transition-all duration-300"
-        :style="currentSlide === index
-          ? 'width:20px; height:6px; background:hsl(var(--primary)); box-shadow:0 2px 6px rgba(217,118,64,0.4);'
-          : 'width:6px; height:6px; background:hsl(34,28%,78%);'"
+        :style="currentSlide===i ? 'width:18px;height:5px;background:hsl(var(--primary));' : 'width:5px;height:5px;background:rgba(255,255,255,0.25);'"
       />
     </div>
   </div>

@@ -1,36 +1,28 @@
 <template>
-  <section class="py-4 px-5">
-    <!-- Section header -->
+  <section class="py-4 px-4">
+    <!-- Header -->
     <div class="flex items-center justify-between mb-3">
       <div class="flex items-center gap-2">
-        <!-- Warm accent bar -->
-        <div class="w-[3px] h-4 rounded-full" style="background: hsl(var(--primary));" />
-        <h2 class="text-[15px] font-bold" style="color: hsl(var(--foreground));">{{ title }}</h2>
+        <div class="w-[3px] h-[14px] rounded-full bg-primary" />
+        <h2 class="text-[14px] font-semibold text-foreground">{{ title }}</h2>
       </div>
       <a
         v-if="moreLink"
         :href="moreLink"
-        class="flex items-center gap-0.5 text-[12px] transition-colors hover:opacity-80"
-        style="color: hsl(var(--muted-foreground));"
+        class="flex items-center gap-0.5 text-[11px] text-muted-foreground hover:text-foreground transition-colors"
       >
-        {{ moreText || '更多' }}
-        <ChevronRight :size="13" />
+        {{ moreText || '更多' }}<ChevronRight :size="12" />
       </a>
     </div>
 
-    <!-- Cards row -->
-    <div
-      ref="scrollContainer"
-      class="flex gap-3 overflow-x-auto scrollbar-hide pb-2"
-      style="-webkit-overflow-scrolling: touch;"
-    >
+    <!-- 9-per-row grid -->
+    <div class="grid gap-2" style="grid-template-columns: repeat(9, 1fr);">
       <MovieCard v-for="movie in movies" :key="movie.id" :movie="movie" />
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
 import { ChevronRight } from 'lucide-vue-next';
 import MovieCard from './MovieCard.vue';
 import type { Movie } from '../data/movies';
@@ -41,6 +33,4 @@ defineProps<{
   moreLink?: string;
   moreText?: string;
 }>();
-
-const scrollContainer = ref<HTMLElement | null>(null);
 </script>
