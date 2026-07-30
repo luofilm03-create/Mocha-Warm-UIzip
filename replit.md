@@ -1,45 +1,51 @@
-# [Project name]
+# MovieBox
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A movie/TV show browsing web app built with Vue 3, Express, and PostgreSQL.
 
-## Run & Operate
+## Architecture
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+This is a pnpm monorepo with three artifacts and shared libraries:
 
-## Stack
+| Package | Path | Purpose |
+|---|---|---|
+| `@workspace/moviebox` | `artifacts/moviebox` | Vue 3 + Vite frontend (Tailwind CSS) |
+| `@workspace/api-server` | `artifacts/api-server` | Express 5 + TypeScript REST API |
+| `@workspace/mockup-sandbox` | `artifacts/mockup-sandbox` | Vite component preview server (dev tool) |
+| `@workspace/db` | `lib/db` | Drizzle ORM + PostgreSQL (shared) |
+| `@workspace/api-spec` | `lib/api-spec` | OpenAPI spec + Orval codegen |
+| `@workspace/api-zod` | `lib/api-zod` | Zod validation schemas |
+| `@workspace/api-client-react` | `lib/api-client-react` | React query hooks (generated) |
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+## Running the app
 
-## Where things live
+All workflows are configured and start automatically:
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- **MovieBox frontend** — `pnpm --filter @workspace/moviebox run dev` (preview at `/`)
+- **API server** — `pnpm --filter @workspace/api-server run dev` (preview at `/api`)
+- **Component preview** — `pnpm --filter @workspace/mockup-sandbox run dev` (preview at `/__mockup`)
 
-## Architecture decisions
+To install dependencies (first time or after adding packages):
+```
+pnpm install
+```
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+## Database
 
-## Product
+Uses Replit's built-in PostgreSQL. `DATABASE_URL` is injected automatically.
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+The Drizzle schema lives in `lib/db/src/schema/`. After changing the schema, push it with:
+```
+cd lib/db && pnpm run push
+```
+
+## Environment variables
+
+| Variable | Source | Required by |
+|---|---|---|
+| `DATABASE_URL` | Replit built-in (auto) | `@workspace/db`, `@workspace/api-server` |
+| `SESSION_SECRET` | Replit Secret | API server sessions |
+| `PORT` | Replit (per-artifact) | All servers |
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
-
-## Gotchas
-
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- Keep the pnpm monorepo structure intact — do not flatten or restructure.

@@ -86,12 +86,12 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import { ChevronLeft, ChevronRight, Play } from 'lucide-vue-next';
 import type { HeroSlide } from '../data/movies';
 
-defineProps<{
+const props = defineProps<{
   slides: HeroSlide[];
 }>();
 
 const currentSlide = ref(0);
-const slides = defineProps<{ slides: HeroSlide[] }>().slides;
+const slides = props.slides;
 let autoplayInterval: number | null = null;
 
 const gradients = [
