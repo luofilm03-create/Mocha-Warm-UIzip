@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "MovieBox"
+version = "1.0.0"
+id = "artifacts/moviebox"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22783
+
+[services.development]
+run = "pnpm --filter @workspace/moviebox run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/moviebox", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/moviebox/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22783"
+BASE_PATH = "/"
